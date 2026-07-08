@@ -1,0 +1,28 @@
+name: Validate prompts.json
+
+on:
+  push:
+    paths:
+      - 'data/prompts.json'
+      - 'scripts/validate.js'
+      - '.github/workflows/validate.yml'
+  pull_request:
+    paths:
+      - 'data/prompts.json'
+      - 'scripts/validate.js'
+      - '.github/workflows/validate.yml'
+
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+
+      - name: Validate data/prompts.json
+        run: node scripts/validate.js
