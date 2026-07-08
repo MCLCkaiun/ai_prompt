@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>使えることば | 業務別プロンプト集</title>
+<meta name="description" content="穴埋めしてワンクリックでコピーできる、業務別プロンプトのテンプレート集です。議事録作成、文書作成、翻訳・校正、分析・整理、安全・RC活動、アイデア出しに使えるプロンプトを収録しています。">
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Zen+Kaku+Gothic+New:wght@400;700&family=IBM+Plex+Sans+JP:wght@400;500&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+<a class="skip-link" href="#main-content">本文へスキップ</a>
+
+<header class="site-header">
+  <div class="site-header__inner">
+    <h1 class="site-header__title">使えることば</h1>
+    <p class="site-header__desc">そのまま使える業務プロンプト集</p>
+    <p class="site-header__count">収録プロンプト数: <span id="prompt-count">-</span> 件</p>
+  </div>
+</header>
+
+<main id="main-content">
+
+  <div class="search-panel">
+    <label class="visually-hidden" for="search-input">プロンプトを検索</label>
+    <div class="search-box">
+      <input
+        type="search"
+        id="search-input"
+        placeholder="プロンプトを検索(例: 議事録 / 翻訳 / KYT)"
+        autocomplete="off"
+        spellcheck="false"
+      >
+      <span class="search-box__hint" aria-hidden="true">/</span>
+    </div>
+
+    <div class="category-chips" id="category-chips" role="group" aria-label="カテゴリで絞り込み">
+      <button type="button" class="chip is-active" data-category="" aria-pressed="true">すべて</button>
+    </div>
+  </div>
+
+  <p class="result-status" id="result-status" aria-live="polite"></p>
+
+  <ul class="prompt-list" id="prompt-list"></ul>
+
+  <div class="empty-state" id="empty-state" hidden>
+    <p class="empty-state__title">見つかりませんでした。</p>
+    <p>収録されていないプロンプトは、<a href="README.md">README</a> の手順に沿って <code>data/prompts.json</code> への追加をリクエストしてください。</p>
+  </div>
+
+  <div class="load-error" id="load-error" role="alert" hidden>
+    <p>データを読み込めませんでした。再読み込みしてください。</p>
+  </div>
+
+</main>
+
+<footer class="site-footer">
+  <p>プロンプトの追加・修正は、このリポジトリの <code>data/prompts.json</code> へ。手順は <a href="README.md">README</a> をご覧ください。</p>
+</footer>
+
+<noscript>
+  <div class="load-error" role="alert">
+    <p>データを読み込めませんでした。再読み込みしてください。</p>
+  </div>
+</noscript>
+
+<!--
+  GoatCounter アクセスカウンター(プレースホルダ)。
+  README の手順に従い YOUR-CODE を実際のサイトコードに置き換えること。
+  読み込みに失敗してもページの動作には影響しない。
+-->
+<script data-goatcounter="https://YOUR-CODE.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+
+<script src="js/app.js"></script>
+</body>
+</html>
